@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RISC-V processor demo | Daniel Huynh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .ctl { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+    .ctl label { display: grid; gap: 4px; font-size: 0.8rem; color: var(--mute); }
+    select, button { font: inherit; color: var(--ink); background: var(--row); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+    button:hover, select:hover { border-color: var(--mute); }
+    button:disabled { opacity: 0.4; cursor: default; }
+    select:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 18px 0; }
+    .stat { background: var(--row); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; min-width: 0; }
+    .stat small { display: block; color: var(--mute); font-size: 0.8rem; }
+    .stat b { font: 600 1.2rem var(--display); overflow-wrap: anywhere; }
+    #note { border-left: 3px solid var(--accent); background: var(--row); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 0; }
+    .code div { display: flex; gap: 16px; padding: 5px 10px; border-radius: 6px; border: 1px solid transparent; }
+    .code .on { background: var(--row); border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+    .cell { background: var(--row); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 8px; min-width: 0; }
+    .cell small { display: block; color: var(--mute); font-size: 0.78rem; }
+    .cell.hit { border-color: var(--accent); }
+    details { margin-top: 20px; }
+    summary { cursor: pointer; }
+    details img { max-width: 100%; margin-top: 12px; border-radius: 8px; background: #fff; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="index.html">Back to portfolio</a>
+  <h1 style="margin-top: 20px;">RISC-V processor demo</h1>
+  <p class="muted" style="margin-top: 10px;">Each step is one clock cycle of my single-cycle RISC-V CPU, recorded from a Verilog simulation in Icarus Verilog. Pick a program, then step through it or run it.</p>
+
+  <section class="panel">
+    <div class="ctl">
+      <label>Program<select id="prog"></select></label>
+      <label>Speed<select id="speed"><option value="1000">1 cycle / second</option><option value="500" selected>2 cycles / second</option><option value="200">5 cycles / second</option><option value="80">12 cycles / second</option></select></label>
+      <button id="run">Run</button><button id="step">Step</button><button id="reset">Reset</button>
+    </div>
+    <p id="desc" class="muted" style="margin: 14px 0 0;"></p>
+    <div class="stats">
+      <div class="stat"><small>Cycle</small><b id="s-cyc">0</b></div>
+      <div class="stat"><small>PC</small><b id="s-pc">0x00</b></div>
+      <div class="stat"><small>Next instruction</small><b id="s-ins"></b></div>
+      <div class="stat"><small>Last register write</small><b id="s-wr">none</b></div>
+    </div>
+    <p id="note" aria-live="polite"></p>
+  </section>
+
+  <section class="panel"><h2>Instruction memory</h2><div id="code" class="code"></div></section>
+  <section class="panel"><h2>Register file</h2><div id="regs" class="grid"></div></section>
+  <section class="panel"><h2>Data memory</h2><div id="mem" class="grid"></div>
+    <details><summary>Top-level diagram</summary><img src="riscProcessorTop.png" alt="Top-level block diagram: Fetch, Decode, Register File, ALU and RAM connected by control and data signals"></details>
+  </section>
+</main>
+<script>
+const D = [{"name":"Sum 1 to 10","desc":"Add the numbers 1 through 10 in a loop, store the total in memory, then load it back.","listing":[{"pc":0,"asm":"addi x1, x0, 0"},{"pc":4,"asm":"addi x2, x0, 1"},{"pc":8,"asm":"addi x3, x0, 11"},{"pc":12,"asm":"add x1, x1, x2"},{"pc":16,"asm":"addi x2, x2, 1"},{"pc":20,"asm":"bne x2, x3, loop"},{"pc":24,"asm":"sw x1, 256(x0)"},{"pc":28,"asm":"lw x5, 256(x0)"},{"pc":32,"asm":"jal x0, halt"}],"cycles":[{"pc":0,"rd":1,"rv":0,"ma":-1,"mv":0,"note":"The ALU computes 0 and writes it to x1."},{"pc":4,"rd":2,"rv":1,"ma":-1,"mv":0,"note":"The ALU computes 1 and writes it to x2."},{"pc":8,"rd":3,"rv":11,"ma":-1,"mv":0,"note":"The ALU computes 11 and writes it to x3."},{"pc":12,"rd":1,"rv":1,"ma":-1,"mv":1,"note":"The ALU computes 1 and writes it to x1."},{"pc":16,"rd":2,"rv":2,"ma":-1,"mv":1,"note":"The ALU computes 2 and writes it to x2."},{"pc":20,"rd":0,"rv":0,"ma":-1,"mv":11,"note":"Branch taken. PC becomes 0xc."},{"pc":12,"rd":1,"rv":3,"ma":-1,"mv":2,"note":"The ALU computes 3 and writes it to x1."},{"pc":16,"rd":2,"rv":3,"ma":-1,"mv":3,"note":"The ALU computes 3 and writes it to x2."},{"pc":20,"rd":0,"rv":0,"ma":-1,"mv":11,"note":"Branch taken. PC becomes 0xc."},{"pc":12,"rd":1,"rv":6,"ma":-1,"mv":3,"note":"The ALU computes 6 and writes it to x1."},{"pc":16,"rd":2,"rv":4,"ma":-1,"mv":6,"note":"The ALU computes 4 and writes it to x2."},{"pc":20,"rd":0,"rv":0,"ma":-1,"mv":11,"note":"Branch taken. PC becomes 0xc."},{"pc":12,"rd":1,"rv":10,"ma":-1,"mv":4,"note":"The ALU computes 10 and writes it to x1."},{"pc":16,"rd":2,"rv":5,"ma":-1,"mv":10,"note":"The ALU computes 5 and writes it to x2."},{"pc":20,"rd":0,"rv":0,"ma":-1,"mv":11,"note":"Branch taken. PC becomes 0xc."},{"pc":12,"rd":1,"rv":15,"ma":-1,"mv":5,"note":"The ALU computes 15 and writes it to x1."},{"pc":16,"rd":2,"rv":6,"ma":-1,"mv":15,"note":"The ALU computes 6 and writes it to x2."},{"pc":20,"rd":0,"rv":0,"ma":-1,"mv":11,"note":"Branch taken. PC becomes 0xc."},{"pc":12,"rd":1,"rv":21,"ma":-1,"mv":6,"note":"The ALU computes 21 and writes it to x1."},{"pc":16,"rd":2,"rv":7,"ma":-1,"mv":21,"note":"The ALU computes 7 and writes it to x2."},{"pc":20,"rd":0,"rv":0,"ma":-1,"mv":11,"note":"Branch taken. PC becomes 0xc."},{"pc":12,"rd":1,"rv":28,"ma":-1,"mv":7,"note":"The ALU computes 28 and writes it to x1."},{"pc":16,"rd":2,"rv":8,"ma":-1,"mv":28,"note":"The ALU computes 8 and writes it to x2."},{"pc":20,"rd":0,"rv":0,"ma":-1,"mv":11,"note":"Branch taken. PC becomes 0xc."},{"pc":12,"rd":1,"rv":36,"ma":-1,"mv":8,"note":"The ALU computes 36 and writes it to x1."},{"pc":16,"rd":2,"rv":9,"ma":-1,"mv":36,"note":"The ALU computes 9 and writes it to x2."},{"pc":20,"rd":0,"rv":0,"ma":-1,"mv":11,"note":"Branch taken. PC becomes 0xc."},{"pc":12,"rd":1,"rv":45,"ma":-1,"mv":9,"note":"The ALU computes 45 and writes it to x1."},{"pc":16,"rd":2,"rv":10,"ma":-1,"mv":45,"note":"The ALU computes 10 and writes it to x2."},{"pc":20,"rd":0,"rv":0,"ma":-1,"mv":11,"note":"Branch taken. PC becomes 0xc."},{"pc":12,"rd":1,"rv":55,"ma":-1,"mv":10,"note":"The ALU computes 55 and writes it to x1."},{"pc":16,"rd":2,"rv":11,"ma":-1,"mv":55,"note":"The ALU computes 11 and writes it to x2."},{"pc":20,"rd":0,"rv":0,"ma":-1,"mv":11,"note":"Branch not taken. PC moves to the next instruction."},{"pc":24,"rd":0,"rv":0,"ma":256,"mv":55,"note":"Store 55 at address 0x100."},{"pc":28,"rd":5,"rv":55,"ma":-1,"mv":0,"note":"Load the word at address 0x100. x5 = 55."},{"pc":32,"rd":0,"rv":0,"ma":-1,"mv":0,"note":"Halt. The program jumps to itself, so it stays here."}]},{"name":"GCD of 48 and 18","desc":"Euclid's algorithm by repeated subtraction, using compare-and-branch and jumps.","listing":[{"pc":0,"asm":"addi x1, x0, 48"},{"pc":4,"asm":"addi x2, x0, 18"},{"pc":8,"asm":"beq x1, x2, done"},{"pc":12,"asm":"blt x1, x2, less"},{"pc":16,"asm":"sub x1, x1, x2"},{"pc":20,"asm":"jal x0, loop"},{"pc":24,"asm":"sub x2, x2, x1"},{"pc":28,"asm":"jal x0, loop"},{"pc":32,"asm":"sw x1, 256(x0)"},{"pc":36,"asm":"jal x0, halt"}],"cycles":[{"pc":0,"rd":1,"rv":48,"ma":-1,"mv":0,"note":"The ALU computes 48 and writes it to x1."},{"pc":4,"rd":2,"rv":18,"ma":-1,"mv":0,"note":"The ALU computes 18 and writes it to x2."},{"pc":8,"rd":0,"rv":0,"ma":-1,"mv":18,"note":"Branch not taken. PC moves to the next instruction."},{"pc":12,"rd":0,"rv":0,"ma":-1,"mv":18,"note":"Branch not taken. PC moves to the next instruction."},{"pc":16,"rd":1,"rv":30,"ma":-1,"mv":18,"note":"The ALU computes 30 and writes it to x1."},{"pc":20,"rd":0,"rv":0,"ma":-1,"mv":0,"note":"Jump. PC becomes 0x8."},{"pc":8,"rd":0,"rv":0,"ma":-1,"mv":18,"note":"Branch not taken. PC moves to the next instruction."},{"pc":12,"rd":0,"rv":0,"ma":-1,"mv":18,"note":"Branch not taken. PC moves to the next instruction."},{"pc":16,"rd":1,"rv":12,"ma":-1,"mv":18,"note":"The ALU computes 12 and writes it to x1."},{"pc":20,"rd":0,"rv":0,"ma":-1,"mv":0,"note":"Jump. PC becomes 0x8."},{"pc":8,"rd":0,"rv":0,"ma":-1,"mv":18,"note":"Branch not taken. PC moves to the next instruction."},{"pc":12,"rd":0,"rv":0,"ma":-1,"mv":18,"note":"Branch taken. PC becomes 0x18."},{"pc":24,"rd":2,"rv":6,"ma":-1,"mv":12,"note":"The ALU computes 6 and writes it to x2."},{"pc":28,"rd":0,"rv":0,"ma":-1,"mv":0,"note":"Jump. PC becomes 0x8."},{"pc":8,"rd":0,"rv":0,"ma":-1,"mv":6,"note":"Branch not taken. PC moves to the next instruction."},{"pc":12,"rd":0,"rv":0,"ma":-1,"mv":6,"note":"Branch not taken. PC moves to the next instruction."},{"pc":16,"rd":1,"rv":6,"ma":-1,"mv":6,"note":"The ALU computes 6 and writes it to x1."},{"pc":20,"rd":0,"rv":0,"ma":-1,"mv":0,"note":"Jump. PC becomes 0x8."},{"pc":8,"rd":0,"rv":0,"ma":-1,"mv":6,"note":"Branch taken. PC becomes 0x20."},{"pc":32,"rd":0,"rv":0,"ma":256,"mv":6,"note":"Store 6 at address 0x100."},{"pc":36,"rd":0,"rv":0,"ma":-1,"mv":0,"note":"Halt. The program jumps to itself, so it stays here."}]},{"name":"Fibonacci","desc":"Compute the first eight Fibonacci numbers and store each one in data memory.","listing":[{"pc":0,"asm":"addi x1, x0, 0"},{"pc":4,"asm":"addi x2, x0, 1"},{"pc":8,"asm":"addi x4, x0, 256"},{"pc":12,"asm":"addi x5, x0, 288"},{"pc":16,"asm":"sw x1, 0(x4)"},{"pc":20,"asm":"add x6, x1, x2"},{"pc":24,"asm":"addi x1, x2, 0"},{"pc":28,"asm":"addi x2, x6, 0"},{"pc":32,"asm":"addi x4, x4, 4"},{"pc":36,"asm":"bne x4, x5, loop"},{"pc":40,"asm":"jal x0, halt"}],"cycles":[{"pc":0,"rd":1,"rv":0,"ma":-1,"mv":0,"note":"The ALU computes 0 and writes it to x1."},{"pc":4,"rd":2,"rv":1,"ma":-1,"mv":0,"note":"The ALU computes 1 and writes it to x2."},{"pc":8,"rd":4,"rv":256,"ma":-1,"mv":0,"note":"The ALU computes 256 and writes it to x4."},{"pc":12,"rd":5,"rv":288,"ma":-1,"mv":0,"note":"The ALU computes 288 and writes it to x5."},{"pc":16,"rd":0,"rv":0,"ma":256,"mv":0,"note":"Store 0 at address 0x100."},{"pc":20,"rd":6,"rv":1,"ma":-1,"mv":1,"note":"The ALU computes 1 and writes it to x6."},{"pc":24,"rd":1,"rv":1,"ma":-1,"mv":0,"note":"The ALU computes 1 and writes it to x1."},{"pc":28,"rd":2,"rv":1,"ma":-1,"mv":0,"note":"The ALU computes 1 and writes it to x2."},{"pc":32,"rd":4,"rv":260,"ma":-1,"mv":256,"note":"The ALU computes 260 and writes it to x4."},{"pc":36,"rd":0,"rv":0,"ma":-1,"mv":288,"note":"Branch taken. PC becomes 0x10."},{"pc":16,"rd":0,"rv":0,"ma":260,"mv":1,"note":"Store 1 at address 0x104."},{"pc":20,"rd":6,"rv":2,"ma":-1,"mv":1,"note":"The ALU computes 2 and writes it to x6."},{"pc":24,"rd":1,"rv":1,"ma":-1,"mv":0,"note":"The ALU computes 1 and writes it to x1."},{"pc":28,"rd":2,"rv":2,"ma":-1,"mv":0,"note":"The ALU computes 2 and writes it to x2."},{"pc":32,"rd":4,"rv":264,"ma":-1,"mv":260,"note":"The ALU computes 264 and writes it to x4."},{"pc":36,"rd":0,"rv":0,"ma":-1,"mv":288,"note":"Branch taken. PC becomes 0x10."},{"pc":16,"rd":0,"rv":0,"ma":264,"mv":1,"note":"Store 1 at address 0x108."},{"pc":20,"rd":6,"rv":3,"ma":-1,"mv":2,"note":"The ALU computes 3 and writes it to x6."},{"pc":24,"rd":1,"rv":2,"ma":-1,"mv":0,"note":"The ALU computes 2 and writes it to x1."},{"pc":28,"rd":2,"rv":3,"ma":-1,"mv":0,"note":"The ALU computes 3 and writes it to x2."},{"pc":32,"rd":4,"rv":268,"ma":-1,"mv":264,"note":"The ALU computes 268 and writes it to x4."},{"pc":36,"rd":0,"rv":0,"ma":-1,"mv":288,"note":"Branch taken. PC becomes 0x10."},{"pc":16,"rd":0,"rv":0,"ma":268,"mv":2,"note":"Store 2 at address 0x10c."},{"pc":20,"rd":6,"rv":5,"ma":-1,"mv":3,"note":"The ALU computes 5 and writes it to x6."},{"pc":24,"rd":1,"rv":3,"ma":-1,"mv":0,"note":"The ALU computes 3 and writes it to x1."},{"pc":28,"rd":2,"rv":5,"ma":-1,"mv":0,"note":"The ALU computes 5 and writes it to x2."},{"pc":32,"rd":4,"rv":272,"ma":-1,"mv":268,"note":"The ALU computes 272 and writes it to x4."},{"pc":36,"rd":0,"rv":0,"ma":-1,"mv":288,"note":"Branch taken. PC becomes 0x10."},{"pc":16,"rd":0,"rv":0,"ma":272,"mv":3,"note":"Store 3 at address 0x110."},{"pc":20,"rd":6,"rv":8,"ma":-1,"mv":5,"note":"The ALU computes 8 and writes it to x6."},{"pc":24,"rd":1,"rv":5,"ma":-1,"mv":0,"note":"The ALU computes 5 and writes it to x1."},{"pc":28,"rd":2,"rv":8,"ma":-1,"mv":0,"note":"The ALU computes 8 and writes it to x2."},{"pc":32,"rd":4,"rv":276,"ma":-1,"mv":272,"note":"The ALU computes 276 and writes it to x4."},{"pc":36,"rd":0,"rv":0,"ma":-1,"mv":288,"note":"Branch taken. PC becomes 0x10."},{"pc":16,"rd":0,"rv":0,"ma":276,"mv":5,"note":"Store 5 at address 0x114."},{"pc":20,"rd":6,"rv":13,"ma":-1,"mv":8,"note":"The ALU computes 13 and writes it to x6."},{"pc":24,"rd":1,"rv":8,"ma":-1,"mv":0,"note":"The ALU computes 8 and writes it to x1."},{"pc":28,"rd":2,"rv":13,"ma":-1,"mv":0,"note":"The ALU computes 13 and writes it to x2."},{"pc":32,"rd":4,"rv":280,"ma":-1,"mv":276,"note":"The ALU computes 280 and writes it to x4."},{"pc":36,"rd":0,"rv":0,"ma":-1,"mv":288,"note":"Branch taken. PC becomes 0x10."},{"pc":16,"rd":0,"rv":0,"ma":280,"mv":8,"note":"Store 8 at address 0x118."},{"pc":20,"rd":6,"rv":21,"ma":-1,"mv":13,"note":"The ALU computes 21 and writes it to x6."},{"pc":24,"rd":1,"rv":13,"ma":-1,"mv":0,"note":"The ALU computes 13 and writes it to x1."},{"pc":28,"rd":2,"rv":21,"ma":-1,"mv":0,"note":"The ALU computes 21 and writes it to x2."},{"pc":32,"rd":4,"rv":284,"ma":-1,"mv":280,"note":"The ALU computes 284 and writes it to x4."},{"pc":36,"rd":0,"rv":0,"ma":-1,"mv":288,"note":"Branch taken. PC becomes 0x10."},{"pc":16,"rd":0,"rv":0,"ma":284,"mv":13,"note":"Store 13 at address 0x11c."},{"pc":20,"rd":6,"rv":34,"ma":-1,"mv":21,"note":"The ALU computes 34 and writes it to x6."},{"pc":24,"rd":1,"rv":21,"ma":-1,"mv":0,"note":"The ALU computes 21 and writes it to x1."},{"pc":28,"rd":2,"rv":34,"ma":-1,"mv":0,"note":"The ALU computes 34 and writes it to x2."},{"pc":32,"rd":4,"rv":288,"ma":-1,"mv":284,"note":"The ALU computes 288 and writes it to x4."},{"pc":36,"rd":0,"rv":0,"ma":-1,"mv":288,"note":"Branch not taken. PC moves to the next instruction."},{"pc":40,"rd":0,"rv":0,"ma":-1,"mv":0,"note":"Halt. The program jumps to itself, so it stays here."}]}];
+const $ = id => document.getElementById(id);
+const hex = n => '0x' + n.toString(16).padStart(2, '0');
+let p = 0, k = 0, timer = null;
+
+D.forEach((d, i) => $('prog').add(new Option(d.name, i)));
+$('regs').innerHTML = Array.from({length: 32}, (_, i) => `<div class="cell" id="r${i}"><small>x${i}</small><b>0</b></div>`).join('');
+$('mem').innerHTML = Array.from({length: 8}, (_, i) => `<div class="cell" id="m${i}"><small>${hex(256 + i * 4)}</small><b>0</b></div>`).join('');
+
+function load() {
+  stop(); k = 0;
+  $('desc').textContent = D[p].desc;
+  $('code').innerHTML = D[p].listing.map(l => `<div id="i${l.pc}"><span class="muted">${hex(l.pc)}</span><span>${l.asm}</span></div>`).join('');
+  render();
+}
+function render() {
+  const P = D[p], regs = Array(32).fill(0), mem = {};
+  P.cycles.slice(0, k).forEach(c => { if (c.rd) regs[c.rd] = c.rv; if (c.ma >= 0) mem[c.ma] = c.mv; });
+  const last = P.cycles[k - 1], next = P.cycles[k], done = k >= P.cycles.length;
+  const pc = (next || last).pc;
+  $('s-cyc').textContent = k;
+  $('s-pc').textContent = hex(pc) + (done ? ' (halted)' : '');
+  $('s-ins').textContent = P.listing[pc / 4].asm;
+  $('s-wr').textContent = last && last.rd ? `x${last.rd} = ${last.rv}` : 'none';
+  $('note').textContent = last ? last.note : 'Ready. Step to run the first instruction.';
+  document.querySelectorAll('.code div').forEach(e => e.classList.toggle('on', !done && e.id === 'i' + pc));
+  regs.forEach((v, i) => { const c = $('r' + i); c.lastChild.textContent = v; c.classList.toggle('hit', !!last && last.rd === i); });
+  for (let i = 0; i < 8; i++) { const a = 256 + i * 4, c = $('m' + i); c.lastChild.textContent = mem[a] || 0; c.classList.toggle('hit', !!last && last.ma === a); }
+  $('step').disabled = done;
+  if (done) stop();
+}
+function stepOnce() { if (k < D[p].cycles.length) { k++; render(); } }
+function stop() { clearInterval(timer); timer = null; $('run').textContent = 'Run'; }
+function start() { if (k >= D[p].cycles.length) k = 0; $('run').textContent = 'Pause'; timer = setInterval(stepOnce, +$('speed').value); stepOnce(); }
+$('run').onclick = () => timer ? stop() : start();
+$('step').onclick = () => { stop(); stepOnce(); };
+$('reset').onclick = load;
+$('prog').onchange = e => { p = +e.target.value; load(); };
+$('speed').onchange = () => { if (timer) { stop(); start(); } };
+load();
+</script>
+</body>
+</html>

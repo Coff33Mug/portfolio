@@ -1,175 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>Portfolio</title> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daniel Huynh | Systems &amp; Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="centerWrapper">
-        <div class="mainWrapper">
-            <!-- Flex wrapper below is to align "nametag" to center -->
-            <div class="flexWrapper" style="align-items: center; flex-direction: column;">
-                <div class="contentWrapper" style="margin-top: 15px; border: solid white;">
-                    <!-- Name and Image -->
-                    <div class="flexWrapper" style="margin-right: auto;">
-                        <div class="flexWrapper">
-                            <img src="selfCropped.png" class="profilePicture">
-                            <div id="profileText">
-                                <h1 style="margin-left: -20px; margin-top: 30px;">Daniel Huynh</h1>
-                                <h3 style="margin-left: -20px; font-weight: 100;">Systems & Software Engineer</h3>
-                                <div class="socialWrapper" style="display: flex; padding-left: 0px;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="white" width="24" height="24" viewBox="0 0 24 24"><path d="M11.239 7.237c-.004-.009-.288-.017-.24-.078l.137-.085c.013-.077.072-.162-.007-.304l.047-.125-.1.029s.141-.606.33-.332l-.08.093c.122.122.155.426.195.623.115.06.294.071.088.175.106-.018-.561.286-.648.161-.065-.076.288-.127.278-.157zm-.715-.159c-.077.078.003.128.082.094.114-.05.269-.048.284-.202l.073-.091-.101-.135c-.06-.012-.1.064-.137.095l-.066.017-.062.08.007.044-.08.098zm7 9.167l-.733-1.206-.724-1.186c-.73-1.194-1.388-2.276-1.961-3.296l-.07.067c-.376.156-.942-.509-1.339-.531.192.03.018-.49.018-.524-.153-.189-1.123.021-1.378.055-.479.063-.979.057-1.346.355-.258.21-.262.551-.524.716-.17.106-.356.072-.502.209-.258.245-.553.607-.697.929-.062.135.077.458.043.632-.336 1.063.085 2.538 1.375 2.701.312.039.638.209.955.114.252-.076.474-.248.745-.268.377-.025.22.529.737.379.251-.074.365.172.365.359-.084.391-.268.609.088.883.242.188.442.456.486.78.026.182.196.494-.015.602-.149.075-.259.507-.257.649.031.165.365.481.466.621.146.2.039.436.158.663.122.232.237.41.323.645.111.324.958-.007 1.156-.006.673.004 1.014-.944 1.487-1.235.267-.165.192-.616.51-.848.296-.215.608-.344.636-.741.021-.344-.259-1.062-.104-1.353l.102-.165zm-7.301-7.76c.041.172-.119.645-.154.795-.031.138.442.226.415.295.004-.008.642-.22.705-.275l.144-.323c.121-.081.248-.146.384-.196l.164-.285c.056-.021.71-.123.756-.101.165.075.469.389.583.531l.041.032c-.326-.67-.59-1.314-.796-1.942l-.083.036c-.222 0-.528.251-.663.405-.095.104-.669.337-.732.33.33.035.314.276.288.482-.068.476-1.096.035-1.052.216zm10.904 5.049c-.277 4.807-4.253 8.623-9.13 8.623-2.603 0-4.951-1.086-6.618-2.83-.198-.208-.346-.7-.02-.9l.331-.085c.259-.22-.242-1.111-.044-1.254.617-.441.324-.982-.055-1.429-.161-.19-1.043-1.1-1.143-.937.074-.249-.16-.85-.302-1.087-.239-.398-.553-.643-.679-1.081-.05-.174-.05-.704-.153-.826-.041-.05-.358-.185-.347-.257.305-1.82 1.147-3.458 2.364-4.751l.821-.33c.515-.773.545-.173 1.008-.375.154 0 .331-.634.496-.734.289-.185.068-.185.015-.27-.112-.184 2.411-1.103 2.453-.938.034.14-1.249.809-1.108.788-.326.043-.388.627-.328.625.163-.005 1.182-.774 1.657-.61.466.161 1.301-.37 1.627-.64l.04-.038c.029-.761.195-1.494.481-2.172l-.493-.026c-6.075 0-11 4.925-11 11s4.925 11 11 11c6.074 0 11-4.925 11-11 0-.764-.078-1.509-.227-2.229-.491.864-1.044 1.779-1.646 2.763zm1.873-9.1c0 2.45-1.951 5.373-4.5 9.566-2.549-4.193-4.5-7.116-4.5-9.566 0-2.449 2.139-4.434 4.5-4.434s4.5 1.985 4.5 4.434zm-2.75.066c0-.966-.784-1.75-1.75-1.75s-1.75.784-1.75 1.75.784 1.75 1.75 1.75 1.75-.784 1.75-1.75z"/></svg>
-                                    <H2 style="height: 0px; padding-left: 10px; padding-right: 5px; margin-top: 3px; white-space: nowrap;">AZ, Chandler</H2>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        
-                        <div class="socialWrapper" style="width: 50px;">
-                            <a href="https://github.com/Coff33Mug"> <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="50px" height="50px" viewBox="0 0 24 24" fill="white">
-                                <path d="M10.9,2.1c-4.6,0.5-8.3,4.2-8.8,8.7c-0.5,4.7,2.2,8.9,6.3,10.5C8.7,21.4,9,21.2,9,20.8v-1.6c0,0-0.4,0.1-0.9,0.1 c-1.4,0-2-1.2-2.1-1.9c-0.1-0.4-0.3-0.7-0.6-1C5.1,16.3,5,16.3,5,16.2C5,16,5.3,16,5.4,16c0.6,0,1.1,0.7,1.3,1c0.5,0.8,1.1,1,1.4,1 c0.4,0,0.7-0.1,0.9-0.2c0.1-0.7,0.4-1.4,1-1.8c-2.3-0.5-4-1.8-4-4c0-1.1,0.5-2.2,1.2-3C7.1,8.8,7,8.3,7,7.6C7,7.2,7,6.6,7.3,6 c0,0,1.4,0,2.8,1.3C10.6,7.1,11.3,7,12,7s1.4,0.1,2,0.3C15.3,6,16.8,6,16.8,6C17,6.6,17,7.2,17,7.6c0,0.8-0.1,1.2-0.2,1.4 c0.7,0.8,1.2,1.8,1.2,3c0,2.2-1.7,3.5-4,4c0.6,0.5,1,1.4,1,2.3v2.6c0,0.3,0.3,0.6,0.7,0.5c3.7-1.5,6.3-5.1,6.3-9.3 C22,6.1,16.9,1.4,10.9,2.1z"></path>
-                            </svg></a>
-                            
-                            <a href="https://www.linkedin.com/in/daniel-huynh-258487285/"><svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="50px" height="50px" viewBox="0 0 30 30" fill="white">
-                                <path d="M24,4H6C4.895,4,4,4.895,4,6v18c0,1.105,0.895,2,2,2h18c1.105,0,2-0.895,2-2V6C26,4.895,25.105,4,24,4z M10.954,22h-2.95 v-9.492h2.95V22z M9.449,11.151c-0.951,0-1.72-0.771-1.72-1.72c0-0.949,0.77-1.719,1.72-1.719c0.948,0,1.719,0.771,1.719,1.719 C11.168,10.38,10.397,11.151,9.449,11.151z M22.004,22h-2.948v-4.616c0-1.101-0.02-2.517-1.533-2.517 c-1.535,0-1.771,1.199-1.771,2.437V22h-2.948v-9.492h2.83v1.297h0.04c0.394-0.746,1.356-1.533,2.791-1.533 c2.987,0,3.539,1.966,3.539,4.522V22z"></path>
-                            </svg></a>
-                        </div>
-                        
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Tech Section -->
-            <h1 style="margin-top: 20px;">Technologies</h1>
-            <ul>
-                <div class="flexWrapper" style="flex-wrap: wrap;">
-                    <div class="technologiesWrapper">
-                        <li>Java</li> 
-                        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><title>java</title> <path d="M13.168 30.901c5.401 0.346 13.695-0.191 13.891-2.747 0 0-0.377 0.968-4.464 1.738-2.257 0.407-4.855 0.639-7.508 0.639-2.173 0-4.309-0.156-6.398-0.457l0.239 0.028c0-0.001 0.691 0.571 4.24 0.799zM19 1.004s3.117 3.117-2.955 7.91c-4.869 3.845-1.11 6.038-0.001 8.543-2.842-2.566-4.927-4.821-3.529-6.922 2.054-3.085 7.744-4.58 6.486-9.531zM22.393 22.978c5.627-2.924 3.025-5.735 1.21-5.355-0.249 0.047-0.465 0.107-0.674 0.182l0.030-0.009c0.119-0.167 0.283-0.296 0.474-0.369l0.007-0.002c3.593-1.263 6.356 3.725-1.16 5.701 0.046-0.041 0.084-0.090 0.111-0.145l0.001-0.003zM12.616 17.512s-5.451 1.295-1.929 1.764c0.948 0.078 2.052 0.122 3.166 0.122 1.424 0 2.831-0.073 4.218-0.214l-0.174 0.014c2.257-0.19 4.521-0.596 4.521-0.596-0.531 0.232-0.982 0.477-1.409 0.756l0.037-0.022c-5.535 1.456-16.228 0.779-13.149-0.71 1.357-0.703 2.963-1.115 4.665-1.115 0.019 0 0.038 0 0.057 0h-0.003zM25.16 26.627s0.849 0.699-0.933 1.238c-3.389 1.027-14.106 1.336-17.081 0.041-1.070-0.466 0.937-1.112 1.567-1.247 0.291-0.074 0.626-0.117 0.97-0.117 0.023 0 0.045 0 0.068 0.001l-0.003-0c-1.191-0.839-7.693 1.646-3.303 2.358 11.972 1.941 21.821-0.875 18.716-2.274zM17.395 15.344c0.314 0.377 0.505 0.868 0.505 1.402 0 0.719-0.346 1.358-0.88 1.759l-0.006 0.004s3.673-1.897 1.986-4.271c-1.576-2.214-2.784-3.314 3.758-7.108 0-0.001-10.267 2.563-5.363 8.214zM11.346 20.915s-1.285 0.951 0.677 1.155c0.859 0.108 1.852 0.169 2.86 0.169 1.826 0 3.605-0.202 5.315-0.585l-0.162 0.030c0.344 0.322 0.755 0.578 1.209 0.744l0.025 0.008c-7.097 2.076-15.004 0.162-9.925-1.522zM12.065 24.198s-1.146 0.667 0.816 0.892c0.719 0.107 1.548 0.168 2.392 0.168 1.354 0 2.671-0.157 3.934-0.455l-0.116 0.023c0.467 0.285 1.010 0.557 1.577 0.782l0.074 0.026c-5.872 2.516-13.287-0.147-8.676-1.436z"></path></svg>
-                        
-                    </div>
-                    
-                    <div class="technologiesWrapper">
-                        <li>JavaScript</li> 
-                        <svg style="position: relative; left: 10px;"  viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H24V24H0V0ZM18.3467 20.1196C17.2343 20.1196 16.6053 19.5394 16.1219 18.7501L14.2891 19.8149C14.9512 21.123 16.3044 22.1211 18.3989 22.1211C20.5409 22.1211 22.136 21.0088 22.136 18.9783C22.136 17.0949 21.0541 16.2571 19.1379 15.4354L18.5741 15.1939C17.6065 14.7749 17.1874 14.501 17.1874 13.8244C17.1874 13.277 17.6061 12.8579 18.2667 12.8579C18.9143 12.8579 19.3314 13.131 19.7181 13.8244L21.4743 12.6968C20.7314 11.3901 19.7006 10.891 18.2667 10.891C16.2526 10.891 14.9638 12.1787 14.9638 13.8701C14.9638 15.7063 16.0449 16.5749 17.6724 17.2682L18.2362 17.5101C19.2648 17.96 19.8781 18.2339 19.8781 19.0072C19.8781 19.6526 19.2811 20.1196 18.3467 20.1196ZM9.60647 20.1055C8.83161 20.1055 8.50933 19.5741 8.15504 18.9455L6.31923 20.057C6.85104 21.1825 7.89676 22.117 9.70247 22.117C11.7009 22.117 13.0701 21.0541 13.0701 18.7189V11.0198H10.8149V18.6884C10.8149 19.8156 10.3474 20.1055 9.60647 20.1055Z"></path></svg>
-                        
-                    </div>
-                    
-                    <div class="technologiesWrapper">
-                        <li>HTML</li>
-                        <svg style="position: relative; left: 5px"  version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="50px" height="50px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g id="c133de6af664cd4f011a55de6b0011b2"> <path display="inline" d="M30.713,0.501L71.717,460.42l184.006,51.078l184.515-51.15L481.287,0.501H30.713z M395.754,109.646 l-2.567,28.596l-1.128,12.681h-0.187H256h-0.197h-79.599l5.155,57.761h74.444H256h115.723h15.201l-1.377,15.146l-13.255,148.506 l-0.849,9.523L256,413.854v0.012l-0.259,0.072l-115.547-32.078l-7.903-88.566h26.098h30.526l4.016,44.986l62.82,16.965l0.052-0.014 v-0.006l62.916-16.977l6.542-73.158H256h-0.197H129.771l-13.863-155.444l-1.351-15.131h141.247H256h141.104L395.754,109.646z"> </path> </g> </g></svg>
-                    </div>
-                    
-                    <div class="technologiesWrapper">
-                        <li>CSS</li>
-                        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="50px" height="50px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g id="c133de6af664cd4f011a55de6b001b19"> <path display="inline" d="M483.111,0.501l-42.59,461.314l-184.524,49.684L71.47,461.815L28.889,0.501H483.111z M397.29,94.302 H255.831H111.866l6.885,55.708h137.08h7.7l-7.7,3.205l-132.07,55.006l4.38,54.453l127.69,0.414l68.438,0.217l-4.381,72.606 l-64.058,18.035v-0.057l-0.525,0.146l-61.864-15.617l-3.754-45.07h-0.205H132.1h-0.202l7.511,87.007l116.423,34.429v-0.062 l0.21,0.062l115.799-33.802l15.021-172.761h-131.03h-0.323l0.323-0.14l135.83-58.071L397.29,94.302z"> </path> </g> </g></svg>
-                    </div>
-                    
-                    <div class="technologiesWrapper" >
-                        <li>PostgreSQL</li>
-                        <svg viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>java</title> <path d="M22.839 0c-1.245 0.011-2.479 0.188-3.677 0.536l-0.083 0.027c-0.751-0.131-1.516-0.203-2.276-0.219-1.573-0.027-2.923 0.353-4.011 0.989-1.073-0.369-3.297-1.016-5.641-0.885-1.629 0.088-3.411 0.583-4.735 1.979-1.312 1.391-2.009 3.547-1.864 6.485 0.041 0.807 0.271 2.124 0.656 3.837 0.38 1.709 0.917 3.709 1.589 5.537 0.672 1.823 1.405 3.463 2.552 4.577 0.572 0.557 1.364 1.032 2.296 0.991 0.652-0.027 1.24-0.313 1.751-0.735 0.249 0.328 0.516 0.468 0.755 0.599 0.308 0.167 0.599 0.281 0.907 0.355 0.552 0.14 1.495 0.323 2.599 0.135 0.375-0.063 0.771-0.187 1.167-0.359 0.016 0.437 0.032 0.869 0.047 1.307 0.057 1.38 0.095 2.656 0.505 3.776 0.068 0.183 0.251 1.12 0.969 1.953 0.724 0.833 2.129 1.349 3.739 1.005 1.131-0.24 2.573-0.677 3.532-2.041 0.948-1.344 1.375-3.276 1.459-6.412 0.020-0.172 0.047-0.312 0.072-0.448l0.224 0.021h0.027c1.208 0.052 2.521-0.12 3.62-0.631 0.968-0.448 1.703-0.901 2.239-1.708 0.131-0.199 0.281-0.443 0.319-0.86 0.041-0.411-0.199-1.063-0.595-1.364-0.791-0.604-1.291-0.375-1.828-0.26-0.525 0.115-1.063 0.176-1.599 0.192 1.541-2.593 2.645-5.353 3.276-7.792 0.375-1.443 0.584-2.771 0.599-3.932 0.021-1.161-0.077-2.187-0.771-3.077-2.177-2.776-5.235-3.548-7.599-3.573-0.073 0-0.145 0-0.219 0zM22.776 0.855c2.235-0.021 5.093 0.604 7.145 3.228 0.464 0.589 0.6 1.448 0.584 2.511s-0.213 2.328-0.573 3.719c-0.692 2.699-2.011 5.833-3.859 8.652 0.063 0.047 0.135 0.088 0.208 0.115 0.385 0.161 1.265 0.296 3.025-0.063 0.443-0.095 0.767-0.156 1.105 0.099 0.167 0.14 0.255 0.349 0.244 0.568-0.020 0.161-0.077 0.317-0.177 0.448-0.339 0.509-1.009 0.995-1.869 1.396-0.76 0.353-1.855 0.536-2.817 0.547-0.489 0.005-0.937-0.032-1.319-0.152l-0.020-0.004c-0.147 1.411-0.484 4.203-0.704 5.473-0.176 1.025-0.484 1.844-1.072 2.453-0.589 0.615-1.417 0.979-2.537 1.219-1.385 0.297-2.391-0.021-3.041-0.568s-0.948-1.276-1.125-1.719c-0.124-0.307-0.187-0.703-0.249-1.235-0.063-0.531-0.104-1.177-0.136-1.911-0.041-1.12-0.057-2.24-0.041-3.365-0.577 0.532-1.296 0.88-2.068 1.016-0.921 0.156-1.739 0-2.228-0.12-0.24-0.063-0.475-0.151-0.693-0.271-0.229-0.12-0.443-0.255-0.588-0.527-0.084-0.156-0.109-0.337-0.073-0.509 0.041-0.177 0.145-0.328 0.287-0.443 0.265-0.215 0.615-0.333 1.14-0.443 0.959-0.199 1.297-0.333 1.5-0.496 0.172-0.135 0.371-0.416 0.713-0.828 0-0.015 0-0.036-0.005-0.052-0.619-0.020-1.224-0.181-1.771-0.479-0.197 0.208-1.224 1.292-2.468 2.792-0.521 0.624-1.099 0.984-1.713 1.011-0.609 0.025-1.163-0.281-1.631-0.735-0.937-0.912-1.688-2.48-2.339-4.251s-1.177-3.744-1.557-5.421c-0.375-1.683-0.599-3.037-0.631-3.688-0.14-2.776 0.511-4.645 1.625-5.828s2.641-1.625 4.131-1.713c2.672-0.151 5.213 0.781 5.724 0.979 0.989-0.672 2.265-1.088 3.859-1.063 0.756 0.011 1.505 0.109 2.24 0.292l0.027-0.016c0.323-0.109 0.651-0.208 0.984-0.28 0.907-0.215 1.833-0.324 2.76-0.339zM22.979 1.745h-0.197c-0.76 0.009-1.527 0.099-2.271 0.26 1.661 0.735 2.916 1.864 3.801 3 0.615 0.781 1.12 1.64 1.505 2.557 0.152 0.355 0.251 0.651 0.303 0.88 0.031 0.115 0.047 0.213 0.057 0.312 0 0.052 0.005 0.105-0.021 0.193 0 0.005-0.005 0.016-0.005 0.021 0.043 1.167-0.249 1.957-0.287 3.072-0.025 0.808 0.183 1.756 0.235 2.792 0.047 0.973-0.072 2.041-0.703 3.093 0.052 0.063 0.099 0.125 0.151 0.193 1.672-2.636 2.88-5.547 3.521-8.032 0.344-1.339 0.525-2.552 0.541-3.509 0.016-0.959-0.161-1.657-0.391-1.948-1.792-2.287-4.213-2.871-6.24-2.885zM16.588 2.088c-1.572 0.005-2.703 0.48-3.561 1.193-0.887 0.74-1.48 1.745-1.865 2.781-0.464 1.224-0.625 2.411-0.688 3.219l0.021-0.011c0.475-0.265 1.099-0.536 1.771-0.687 0.667-0.157 1.391-0.204 2.041 0.052 0.657 0.249 1.193 0.848 1.391 1.749 0.939 4.344-0.291 5.959-0.744 7.177-0.172 0.443-0.323 0.891-0.443 1.349 0.057-0.011 0.115-0.027 0.172-0.032 0.323-0.025 0.572 0.079 0.719 0.141 0.459 0.192 0.771 0.588 0.943 1.041 0.041 0.12 0.072 0.244 0.093 0.38 0.016 0.052 0.027 0.109 0.027 0.167-0.052 1.661-0.048 3.323 0.015 4.984 0.032 0.719 0.079 1.349 0.136 1.849 0.057 0.495 0.135 0.875 0.188 1.005 0.171 0.427 0.421 0.984 0.875 1.364 0.448 0.381 1.093 0.631 2.276 0.381 1.025-0.224 1.656-0.527 2.077-0.964 0.423-0.443 0.672-1.052 0.833-1.984 0.245-1.401 0.729-5.464 0.787-6.224-0.025-0.579 0.057-1.021 0.245-1.36 0.187-0.344 0.479-0.557 0.735-0.672 0.124-0.057 0.244-0.093 0.343-0.125-0.104-0.145-0.213-0.291-0.323-0.432-0.364-0.443-0.667-0.937-0.891-1.463-0.104-0.22-0.219-0.439-0.344-0.647-0.176-0.317-0.4-0.719-0.635-1.172-0.469-0.896-0.979-1.989-1.245-3.052-0.265-1.063-0.301-2.161 0.376-2.932 0.599-0.688 1.656-0.973 3.233-0.812-0.047-0.141-0.072-0.261-0.151-0.443-0.359-0.844-0.828-1.636-1.391-2.355-1.339-1.713-3.511-3.412-6.859-3.469zM7.735 2.156c-0.167 0-0.339 0.005-0.505 0.016-1.349 0.079-2.62 0.468-3.532 1.432-0.911 0.969-1.509 2.547-1.38 5.167 0.027 0.5 0.24 1.885 0.609 3.536 0.371 1.652 0.896 3.595 1.527 5.313 0.629 1.713 1.391 3.208 2.12 3.916 0.364 0.349 0.681 0.495 0.968 0.485 0.287-0.016 0.636-0.183 1.063-0.693 0.776-0.937 1.579-1.844 2.412-2.729-1.199-1.047-1.787-2.629-1.552-4.203 0.135-0.984 0.156-1.907 0.135-2.636-0.015-0.708-0.063-1.176-0.063-1.473 0-0.011 0-0.016 0-0.027v-0.005l-0.005-0.009c0-1.537 0.272-3.057 0.792-4.5 0.375-0.996 0.928-2 1.76-2.819-0.817-0.271-2.271-0.676-3.843-0.755-0.167-0.011-0.339-0.016-0.505-0.016zM24.265 9.197c-0.905 0.016-1.411 0.251-1.681 0.552-0.376 0.433-0.412 1.193-0.177 2.131 0.233 0.937 0.719 1.984 1.172 2.855 0.224 0.437 0.443 0.828 0.619 1.145 0.183 0.323 0.313 0.547 0.391 0.745 0.073 0.177 0.157 0.333 0.24 0.479 0.349-0.74 0.412-1.464 0.375-2.224-0.047-0.937-0.265-1.896-0.229-2.864 0.037-1.136 0.261-1.876 0.277-2.751-0.324-0.041-0.657-0.068-0.985-0.068zM13.287 9.355c-0.276 0-0.552 0.036-0.823 0.099-0.537 0.131-1.052 0.328-1.537 0.599-0.161 0.088-0.317 0.188-0.463 0.303l-0.032 0.025c0.011 0.199 0.047 0.667 0.063 1.365 0.016 0.76 0 1.728-0.145 2.776-0.323 2.281 1.333 4.167 3.276 4.172 0.115-0.469 0.301-0.944 0.489-1.443 0.541-1.459 1.604-2.521 0.708-6.677-0.145-0.677-0.437-0.953-0.839-1.109-0.224-0.079-0.457-0.115-0.697-0.109zM23.844 9.625h0.068c0.083 0.005 0.167 0.011 0.239 0.031 0.068 0.016 0.131 0.037 0.183 0.073 0.052 0.031 0.088 0.083 0.099 0.145v0.011c0 0.063-0.016 0.125-0.047 0.183-0.041 0.072-0.088 0.14-0.145 0.197-0.136 0.151-0.319 0.251-0.516 0.281-0.193 0.027-0.385-0.025-0.547-0.135-0.063-0.048-0.125-0.1-0.172-0.157-0.047-0.047-0.073-0.109-0.084-0.172-0.004-0.061 0.011-0.124 0.052-0.171 0.048-0.048 0.1-0.089 0.157-0.12 0.129-0.073 0.301-0.125 0.5-0.152 0.072-0.009 0.145-0.015 0.213-0.020zM13.416 9.849c0.068 0 0.147 0.005 0.22 0.015 0.208 0.032 0.385 0.084 0.525 0.167 0.068 0.032 0.131 0.084 0.177 0.141 0.052 0.063 0.077 0.14 0.073 0.224-0.016 0.077-0.048 0.151-0.1 0.208-0.057 0.068-0.119 0.125-0.192 0.172-0.172 0.125-0.385 0.177-0.599 0.151-0.215-0.036-0.412-0.14-0.557-0.301-0.063-0.068-0.115-0.141-0.157-0.219-0.047-0.073-0.067-0.156-0.057-0.24 0.021-0.14 0.141-0.219 0.256-0.26 0.131-0.043 0.271-0.057 0.411-0.052zM25.495 19.64h-0.005c-0.192 0.073-0.353 0.1-0.489 0.163-0.14 0.052-0.251 0.156-0.317 0.285-0.089 0.152-0.156 0.423-0.136 0.885 0.057 0.043 0.125 0.073 0.199 0.095 0.224 0.068 0.609 0.115 1.036 0.109 0.849-0.011 1.896-0.208 2.453-0.469 0.453-0.208 0.88-0.489 1.255-0.817-1.859 0.38-2.905 0.281-3.552 0.016-0.156-0.068-0.307-0.157-0.443-0.267zM14.787 19.765h-0.027c-0.072 0.005-0.172 0.032-0.375 0.251-0.464 0.52-0.625 0.848-1.005 1.151-0.385 0.307-0.88 0.469-1.875 0.672-0.312 0.063-0.495 0.135-0.615 0.192 0.036 0.032 0.036 0.043 0.093 0.068 0.147 0.084 0.333 0.152 0.485 0.193 0.427 0.104 1.124 0.229 1.859 0.104 0.729-0.125 1.489-0.475 2.141-1.385 0.115-0.156 0.124-0.391 0.031-0.641-0.093-0.244-0.297-0.463-0.437-0.52-0.089-0.043-0.183-0.068-0.276-0.084z"></path> </g></svg>
-                    </div>
-                    
-                    <div class="technologiesWrapper" >
-                        <li>Node.js</li>
-                        <svg viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>java</title> <path d="M42.3,11.8,25.7,2.4a4,4,0,0,0-3.4,0L5.7,11.8A3.4,3.4,0,0,0,4,14.7V33.3a3.4,3.4,0,0,0,1.7,2.9l4.4,2.5a7.2,7.2,0,0,0,3.8,1c3.1,0,4.9-1.9,4.9-5.1V16.3a.5.5,0,0,0-.5-.5H16.2a.5.5,0,0,0-.5.5V34.6c0,1.5-1.5,2.9-3.9,1.7L7.2,33.7a.5.5,0,0,1-.2-.4V14.7a.8.8,0,0,1,.2-.5L23.7,4.9h.6l16.5,9.3a.8.8,0,0,1,.2.5V33.3a.5.5,0,0,1-.2.4L24.3,43a.6.6,0,0,1-.6,0l-4.2-2.4a.3.3,0,0,0-.4,0l-2.5,1.1c-.3.1-.7.2.1.7l5.6,3.1a3.1,3.1,0,0,0,3.4,0l16.6-9.3A3.4,3.4,0,0,0,44,33.3V14.7A3.4,3.4,0,0,0,42.3,11.8Z"></path> <path d="M29.1,30.3c-4.4,0-5.3-1-5.7-3.1a.4.4,0,0,0-.4-.4H20.8a.4.4,0,0,0-.4.4c0,2.7,1.5,6,8.7,6,5.2,0,8.2-2,8.2-5.5s-2.4-4.5-7.5-5.1-5.6-1-5.6-2.2.4-2.2,4.2-2.2,4.7.7,5.2,2.9a.5.5,0,0,0,.5.4h2.1l.4-.2a.4.4,0,0,0,.1-.3c-.3-3.9-3-5.7-8.3-5.7s-7.5,2-7.5,5.2,2.8,4.5,7.3,5,5.9,1.2,5.9,2.3S32.6,30.3,29.1,30.3Z"></path> </g></svg>
-                    </div>
-                    
-                    <div class="technologiesWrapper" >
-                        <li>Express</li>
-                        <svg style="position: relative; left: 5px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>java</title> <path d="M24 18.588a1.529 1.529 0 0 1-1.895-.72l-3.45-4.771-.5-.667-4.003 5.444a1.466 1.466 0 0 1-1.802.708l5.158-6.92-4.798-6.251a1.595 1.595 0 0 1 1.9.666l3.576 4.83 3.596-4.81a1.435 1.435 0 0 1 1.788-.668L21.708 7.9l-2.522 3.283a.666.666 0 0 0 0 .994l4.804 6.412zM.002 11.576l.42-2.075c1.154-4.103 5.858-5.81 9.094-3.27 1.895 1.489 2.368 3.597 2.275 5.973H1.116C.943 16.447 4.005 19.009 7.92 17.7a4.078 4.078 0 0 0 2.582-2.876c.207-.666.548-.78 1.174-.588a5.417 5.417 0 0 1-2.589 3.957 6.272 6.272 0 0 1-7.306-.933 6.575 6.575 0 0 1-1.64-3.858c0-.235-.08-.455-.134-.666A88.33 88.33 0 0 1 0 11.577zm1.127-.286h9.654c-.06-3.076-2.001-5.258-4.59-5.278-2.882-.04-4.944 2.094-5.071 5.264z"></path> </g></svg>
-                    </div>
-                    
-                    <div class="technologiesWrapper" >
-                        <li>Socket.io</li>
-                        <svg style="position: relative; left: 5px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>java</title> <path d="M11.936.016a12.17 12.17 0 0 0-2.975.378C4.281 1.557.567 5.797.091 10.604c-.59 4.549 1.708 9.286 5.644 11.635 3.861 2.418 9.093 2.32 12.874-.223 3.397-2.206 5.512-6.228 5.386-10.285-.058-4.016-2.31-7.917-5.759-9.98C16.354.59 14.143.007 11.936.016zm-.063 1.696c4.945-.007 9.789 3.814 10.282 8.925.945 5.66-3.753 11.413-9.488 11.58-5.454.544-10.725-4.08-10.88-9.557C1.38 8.226 4.303 3.825 8.485 2.36a9.113 9.113 0 0 1 3.388-.647zm5.091 3.225c-2.687 2.085-5.26 4.308-7.889 6.457 1.203.017 2.412.016 3.621.01 1.41-2.165 2.859-4.301 4.268-6.467zm-5.665 7.654c-1.41 2.166-2.86 4.309-4.27 6.474 2.693-2.08 5.255-4.32 7.902-6.456a255.425 255.425 0 0 0-3.632-.018z"></path> </g></svg>
-                    </div>
-                </div>
-            </ul>
-            
-            <h1 style="margin-top: 20px;">Projects</h1>
-            <div class="flexWrapper" style="flex-wrap: wrap; gap: 10px; justify-content: center;">
-                <div class="projectElement">
-                    <a href="https://coff33mug.github.io/express/public/html/beginning.html"><img src="ExpressProject.png"></a>
-                    <div class="projectDescription">
-                        <div class="projectFlexWrapper">
-                            <p class="projectName">Fill Or Bust</p>
-                            <p class="projectDescriptionElement">Express</p>
-                            <p class="projectDescriptionElement">JavaScript</p>
-                            <p class="projectDescriptionElement">Socket.io</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="projectElement">
-                    <a href="https://github.com/Coff33Mug/205"><img src="ShoppingProject.png"></a>
-                    <div class="projectDescription">
-                        <div class="projectFlexWrapper">
-                            <p class="projectName">Shopping Page</p>
-                            <p class="projectDescriptionElement">Java</p>
-                            <p class="projectDescriptionElement">PostgreSQL</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="projectElement">
-                    <a href="https://github.com/Coff33Mug/manga-website"><img src="MangaPageProject.png"></a>
-                    <div class="projectDescription">
-                        <div class="projectFlexWrapper">
-                            <p class="projectName">Manga Page</p>
-                            <p class="projectDescriptionElement">Java</p>
-                            <p class="projectDescriptionElement">REACT</p>
-                            <p class="projectDescriptionElement">CSS</p>
-                            <p class="projectDescriptionElement">HTML</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            
-            <h1>Education</h1>
-            <li style="font-size: x-large;">Arizona State University</li>
-            <p class="rightBorderParagraph">August 2024 - Present<br><br>Pursing bachelors degree in 
-            Computer Science</p>
-
-            <h1>Work Experience</h1>
-            <li style="font-size: x-large;">Broken Ankle</li>
-            <p class="rightBorderParagraph">April 2026 - November 2026 <br><br><br> 
-            My skateboard fall performed above average breaking 4 bones and increased
-            my right leg's load by 100%.
-            </p>
-
-            <li style="font-size: x-large;">HVAC Helper</li>
-            <p class="rightBorderParagraph">May 2025 - April 2026 <br><br><br> 
-            Work includes assisting in installations of new residential ACs, diagnosis of 
-            potential issues with ACs, and repairs. 
-            </p>
-
-            <li style="font-size: x-large;">Student Cafe Worker </li>
-            <p class="rightBorderParagraph">August 2023 - May 2024 <br><br><br> 
-            Duties included preparing meals for 
-            thousands of students daily, stocking food upon delivery, and cleaning.
-            </p>
-            
-            
-            <h1>Contact</h1>
-            <!-- <div class="flexWrapper" style="justify-content: center; align-items: center; gap: 10px;">
-                <svg width="30" height="30" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <path d="M3 5.5C3 14.0604 9.93959 21 18.5 21C18.8862 21 19.2691 20.9859 19.6483 20.9581C20.0834 20.9262 20.3009 20.9103 20.499 20.7963C20.663 20.7019 20.8185 20.5345 20.9007 20.364C21 20.1582 21 19.9181 21 19.438V16.6207C21 16.2169 21 16.015 20.9335 15.842C20.8749 15.6891 20.7795 15.553 20.6559 15.4456C20.516 15.324 20.3262 15.255 19.9468 15.117L16.74 13.9509C16.2985 13.7904 16.0777 13.7101 15.8683 13.7237C15.6836 13.7357 15.5059 13.7988 15.3549 13.9058C15.1837 14.0271 15.0629 14.2285 14.8212 14.6314L14 16C11.3501 14.7999 9.2019 12.6489 8 10L9.36863 9.17882C9.77145 8.93713 9.97286 8.81628 10.0942 8.64506C10.2012 8.49408 10.2643 8.31637 10.2763 8.1317C10.2899 7.92227 10.2096 7.70153 10.0491 7.26005L8.88299 4.05321C8.745 3.67376 8.67601 3.48403 8.55442 3.3441C8.44701 3.22049 8.31089 3.12515 8.15802 3.06645C7.98496 3 7.78308 3 7.37932 3H4.56201C4.08188 3 3.84181 3 3.63598 3.09925C3.4655 3.18146 3.29814 3.33701 3.2037 3.50103C3.08968 3.69907 3.07375 3.91662 3.04189 4.35173C3.01413 4.73086 3 5.11378 3 5.5Z" stroke="#ffffff" stroke-width="1.5"></path></svg>
-                <h2></h2>
-            </div> -->
-
-            <div class="flexWrapper" style="justify-content: center;">
-                <div class="contactWrapper">
-                    <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7.00005L10.2 11.65C11.2667 12.45 12.7333 12.45 13.8 11.65L20 7" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <rect x="3" y="5" width="18" height="14" rx="2" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></rect></svg>
-                    <h2>HuynhD2005@gmail.com</h2>
-                </div>
-            </div>
-            
-
-            <h1 style="font-size: 10px; opacity: 0;">filler text</h1>
-        </div>
+<main>
+  <header class="hero">
+    <img src="selfCropped.png" alt="Portrait of Daniel Huynh">
+    <div>
+      <h1>Daniel Huynh</h1>
+      <p class="role">Systems &amp; software engineer</p>
+      <p class="muted">Computer Science at Arizona State University, Chandler, AZ</p>
+      <nav class="links" aria-label="Profiles">
+        <a href="https://github.com/Coff33Mug" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M10.9,2.1c-4.6,0.5-8.3,4.2-8.8,8.7c-0.5,4.7,2.2,8.9,6.3,10.5C8.7,21.4,9,21.2,9,20.8v-1.6c0,0-0.4,0.1-0.9,0.1 c-1.4,0-2-1.2-2.1-1.9c-0.1-0.4-0.3-0.7-0.6-1C5.1,16.3,5,16.3,5,16.2C5,16,5.3,16,5.4,16c0.6,0,1.1,0.7,1.3,1c0.5,0.8,1.1,1,1.4,1 c0.4,0,0.7-0.1,0.9-0.2c0.1-0.7,0.4-1.4,1-1.8c-2.3-0.5-4-1.8-4-4c0-1.1,0.5-2.2,1.2-3C7.1,8.8,7,8.3,7,7.6C7,7.2,7,6.6,7.3,6 c0,0,1.4,0,2.8,1.3C10.6,7.1,11.3,7,12,7s1.4,0.1,2,0.3C15.3,6,16.8,6,16.8,6C17,6.6,17,7.2,17,7.6c0,0.8-0.1,1.2-0.2,1.4 c0.7,0.8,1.2,1.8,1.2,3c0,2.2-1.7,3.5-4,4c0.6,0.5,1,1.4,1,2.3v2.6c0,0.3,0.3,0.6,0.7,0.5c3.7-1.5,6.3-5.1,6.3-9.3 C22,6.1,16.9,1.4,10.9,2.1z"/></svg></a>
+        <a href="https://www.linkedin.com/in/daniel-huynh-258487285/" aria-label="LinkedIn"><svg viewBox="0 0 30 30"><path d="M24,4H6C4.895,4,4,4.895,4,6v18c0,1.105,0.895,2,2,2h18c1.105,0,2-0.895,2-2V6C26,4.895,25.105,4,24,4z M10.954,22h-2.95 v-9.492h2.95V22z M9.449,11.151c-0.951,0-1.72-0.771-1.72-1.72c0-0.949,0.77-1.719,1.72-1.719c0.948,0,1.719,0.771,1.719,1.719 C11.168,10.38,10.397,11.151,9.449,11.151z M22.004,22h-2.948v-4.616c0-1.101-0.02-2.517-1.533-2.517 c-1.535,0-1.771,1.199-1.771,2.437V22h-2.948v-9.492h2.83v1.297h0.04c0.394-0.746,1.356-1.533,2.791-1.533 c2.987,0,3.539,1.966,3.539,4.522V22z"/></svg></a>
+      </nav>
     </div>
+  </header>
+
+  <section class="panel" id="projects">
+    <h2>Projects</h2>
+    <div class="list">
+
+      <article class="proj wide">
+        <h3>FPGA network security test instrument</h3>
+        <p class="cat">Capstone, team project. Computer architecture and FPGA.</p>
+        <p>A Gigabit Ethernet instrument that inspects TLS handshakes, IPsec ESP headers and MACsec tags at wire speed, then captures, selectively modifies and replays traffic. The design targets line rate (1.488 Mpps) with deterministic, sub-microsecond latency.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 640 150" role="img" aria-label="Block diagram: Port A to Receive, Inspect, Edit, Transmit, Port B, with Capture and Replay attached below">
+            <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+            <rect class="b" x="0" y="20" width="90" height="44" rx="6"/><text x="45" y="47">Port A</text>
+            <rect class="b" x="110" y="20" width="90" height="44" rx="6"/><text x="155" y="47">Receive</text>
+            <rect class="b" x="220" y="20" width="90" height="44" rx="6"/><text x="265" y="47">Inspect</text>
+            <rect class="b" x="330" y="20" width="90" height="44" rx="6"/><text x="375" y="47">Edit</text>
+            <rect class="b" x="440" y="20" width="90" height="44" rx="6"/><text x="485" y="47">Transmit</text>
+            <rect class="b" x="550" y="20" width="90" height="44" rx="6"/><text x="595" y="47">Port B</text>
+            <line x1="90" y1="42" x2="108" y2="42" marker-end="url(#ar)"/><line x1="200" y1="42" x2="218" y2="42" marker-end="url(#ar)"/><line x1="310" y1="42" x2="328" y2="42" marker-end="url(#ar)"/><line x1="420" y1="42" x2="438" y2="42" marker-end="url(#ar)"/><line x1="530" y1="42" x2="548" y2="42" marker-end="url(#ar)"/>
+            <rect class="b alt" x="165" y="100" width="150" height="40" rx="6"/><text x="240" y="125">Capture &amp; DDR</text>
+            <rect class="b alt" x="335" y="100" width="150" height="40" rx="6"/><text x="410" y="125">Replay engine</text>
+            <line x1="265" y1="64" x2="265" y2="98" marker-end="url(#ar)"/><line x1="375" y1="98" x2="375" y2="66" marker-end="url(#ar)"/>
+          </svg>
+          <figcaption>One direction of the data path. A mirrored path carries traffic from Port B to Port A.</figcaption>
+        </figure>
+        <p>My part: the AXI4-Stream receive adapter, the parser front end that aligns packet bytes and collects header fields, and the GitHub Actions pipeline that runs simulation checks on every merge.</p>
+        <div class="tags"><span>Verilog</span><span>Vivado</span><span>AXI4-Stream</span><span>GitHub Actions</span></div>
+      </article>
+
+      <article class="proj">
+        <div class="thumb art" aria-hidden="true"><svg viewBox="0 0 160 90">
+          <rect class="blk" x="6" y="22" width="26" height="26" rx="2"/>
+          <rect class="blk" x="42" y="6" width="24" height="60" rx="2"/>
+          <rect class="blk" x="76" y="22" width="26" height="30" rx="2"/>
+          <polygon class="blk" points="108,20 116,24 116,36 108,40"/>
+          <polygon class="blk" points="108,46 116,50 116,62 108,66"/>
+          <polygon class="blk" points="122,14 140,24 140,44 122,54 122,38 127,34 122,30"/>
+          <polygon class="blk" points="146,26 152,29 152,41 146,44"/>
+          <rect class="blk" x="30" y="74" width="123" height="12" rx="2"/>
+          <path class="wire" d="M32 35H42M66 28H76M66 36H76M66 44H76M102 30H108M102 46L108 56M116 30L122 26M116 56L122 46M140 34H146M152 35H158M19 48V80H30M54 66V74M134 48V74M149 74V43"/>
+          <text x="19" y="38">PC</text><text x="89" y="40">Reg</text><text x="133" y="38">ALU</text><text x="89" y="83">RAM</text>
+          <text transform="translate(57 36) rotate(-90)">Decode</text>
+        </svg></div>
+        <div class="body">
+          <h3><a href="riscv.html">RISC-V processor in Verilog</a></h3>
+          <p class="cat">Coursework. Computer architecture.</p>
+          <p>Built an RV32I-subset core from the register file up: ALU, RAM, instruction decoder, fetch unit and the top-level datapath. It runs arithmetic and logic, loads and stores, branches and jumps, and you can step through programs on it in the live demo. Each module is simulated in Icarus Verilog and linted with Verilator.</p>
+          <div class="tags"><span>Verilog</span><span>RISC-V</span><span>Icarus Verilog</span><span>Verilator</span></div>
+        </div>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </article>
+
+      <article class="proj">
+        <div class="thumb art" aria-hidden="true"><div class="win">
+          <div class="bar"><i></i><i></i><i></i><b></b></div>
+          <div class="page"><u></u><u class="hit"></u><u class="short"></u><span class="cur"></span></div>
+          <div class="queue"><em class="done"></em><em class="done"></em><em class="now"></em><em></em></div>
+        </div></div>
+        <div class="body">
+          <h3>Playwright novel downloader</h3>
+          <p class="cat">Personal project. Browser automation.</p>
+          <p>A TypeScript script that drives a browser to download novel chapters at the fastest pace the site allows. It loops over a chapter range, retries failed chapters and logs each error. A MutationObserver waits for the chapter text to load before it is read.</p>
+          <div class="tags"><span>TypeScript</span><span>Playwright</span><span>Node.js</span></div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <img class="thumb" src="ExpressProject.png" alt="Screenshot of Fill Or Bust">
+        <div class="body">
+          <h3><a href="https://coff33mug.github.io/express/public/html/beginning.html">Fill Or Bust</a></h3>
+          <p class="cat">Web app. Real-time.</p>
+          <p>A multiplayer browser game with real-time play over WebSockets.</p>
+          <div class="tags"><span>Express</span><span>JavaScript</span><span>Socket.io</span></div>
+        </div>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </article>
+
+      <article class="proj">
+        <img class="thumb" src="ShoppingProject.png" alt="Screenshot of the shopping page">
+        <div class="body">
+          <h3><a href="https://github.com/Coff33Mug/205">Shopping Page</a></h3>
+          <p class="cat">Web app. Database.</p>
+          <p>A storefront backed by a PostgreSQL database.</p>
+          <div class="tags"><span>Java</span><span>PostgreSQL</span></div>
+        </div>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </article>
+
+      <article class="proj">
+        <img class="thumb" src="MangaPageProject.png" alt="Screenshot of the manga page">
+        <div class="body">
+          <h3><a href="https://github.com/Coff33Mug/manga-website">Manga Page</a></h3>
+          <p class="cat">Web app. Front end.</p>
+          <p>A manga reading site with a React front end.</p>
+          <div class="tags"><span>Java</span><span>React</span><span>HTML</span><span>CSS</span></div>
+        </div>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" id="skills">
+    <h2>Technologies</h2>
+    <dl>
+      <dt>Languages</dt><dd class="tags"><span>Python</span><span>C++</span><span>Java</span><span>JavaScript</span><span>TypeScript</span><span>Verilog</span><span>SQL</span><span>HTML</span><span>CSS</span></dd>
+      <dt>Hardware</dt><dd class="tags"><span>Vivado</span><span>FPGA design</span><span>RISC-V</span><span>Icarus Verilog</span><span>Verilator</span></dd>
+      <dt>Web and tools</dt><dd class="tags"><span>Docker</span><span>Node.js</span><span>Express</span><span>Socket.io</span><span>React</span><span>PostgreSQL</span><span>Playwright</span><span>GitHub Actions</span></dd>
+    </dl>
+  </section>
+
+  <section class="panel" id="education">
+    <h2>Education</h2>
+    <div class="entry">
+      <h3>Arizona State University</h3>
+      <div class="detail"><p class="when">August 2024 to present</p><p>Pursuing a bachelor&rsquo;s degree in Computer Science.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="experience">
+    <h2>Work experience</h2>
+    <div class="entry">
+      <h3>HVAC Helper</h3>
+      <div class="detail"><p class="when">May 2025 to April 2026</p><p>Assisted with installing residential AC systems, diagnosed problems and made repairs.</p></div>
+    </div>
+    <div class="entry">
+      <h3>Student Cafe Worker</h3>
+      <div class="detail"><p class="when">August 2023 to May 2024</p><p>Prepared meals for thousands of students daily, stocked deliveries and kept the kitchen clean.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="contact">
+    <h2>Contact</h2>
+    <div class="mail">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.00005L10.2 11.65C11.2667 12.45 12.7333 12.45 13.8 11.65L20 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="5" width="18" height="14" rx="2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      <a href="mailto:HuynhD2005@gmail.com">HuynhD2005@gmail.com</a>
+    </div>
+  </section>
+</main>
 </body>
 </html>
