@@ -31,7 +31,7 @@
       <article class="proj wide">
         <h3>FPGA network security test instrument</h3>
         <p class="cat">Capstone, team project. Computer architecture and FPGA.</p>
-        <p>A Gigabit Ethernet instrument that inspects TLS handshakes, IPsec ESP headers and MACsec tags at wire speed, then captures, selectively modifies and replays traffic. The design targets line rate (1.488 Mpps) with deterministic, sub-microsecond latency.</p>
+        <p>A Gigabit Ethernet instrument that inspects data at wire speed, then captures, selectively modifies and replays traffic. The design targets line rate with deterministic, sub-microsecond latency.</p>
         <figure class="diagram">
           <svg viewBox="0 0 640 150" role="img" aria-label="Block diagram: Port A to Receive, Inspect, Edit, Transmit, Port B, with Capture and Replay attached below">
             <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
@@ -48,7 +48,7 @@
           </svg>
           <figcaption>One direction of the data path. A mirrored path carries traffic from Port B to Port A.</figcaption>
         </figure>
-        <p>My part: the AXI4-Stream receive adapter, the parser front end that aligns packet bytes and collects header fields, and the GitHub Actions pipeline that runs simulation checks on every merge.</p>
+        
         <div class="tags"><span>Verilog</span><span>Vivado</span><span>AXI4-Stream</span><span>GitHub Actions</span></div>
       </article>
 
