@@ -30,9 +30,9 @@ p { margin: 0 0 10px; }
 
 .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 24px; margin-top: 20px; }
 .panel > h2 { font-size: 1.5rem; font-weight: 600; color: var(--accent); margin-bottom: 18px; }
-.list { display: grid; gap: 14px; }
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 
-.proj { position: relative; display: flex; gap: 16px; align-items: flex-start; background: var(--row); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; }
+.proj { position: relative; min-width: 0; display: flex; gap: 16px; align-items: flex-start; background: var(--row); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; }
 .proj:hover { border-color: var(--mute); }
 .proj .body { flex: 1; min-width: 0; }
 .proj h3 { font-size: 1.2rem; font-weight: 600; }
@@ -78,7 +78,8 @@ dd.tags { margin: 0; }
 @media (max-width: 640px) {
   main { padding: 28px 14px 48px; }
   .panel { padding: 18px; }
-  .proj { flex-direction: column; }
+  .proj { flex-direction: column; padding: 14px; }
+  .diagram::after { content: "Scroll sideways to see the whole diagram."; display: block; margin-top: 6px; font-size: 0.8rem; color: var(--mute); }
   .thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; }
   .go { align-self: flex-end; }
   dl { grid-template-columns: 1fr; gap: 4px; }
@@ -101,14 +102,7 @@ dd.tags { margin: 0; }
 .win .page u { display: block; height: 2.2cqw; margin-bottom: 3cqw; border-radius: 1cqw; background: var(--rule); text-decoration: none; }
 .win .page u.hit { width: 78%; background: var(--accent); }
 .win .page u.short { width: 55%; }
-.win .cur { position: absolute; right: 12cqw; top: 9cqw; width: 6cqw; height: 8cqw; background: var(--ink); clip-path: polygon(0 0, 0 100%, 22% 75%, 40% 100%, 60% 90%, 45% 68%, 80% 68%); }
-.win .cur::before {
-  content: '';
-  position: absolute;
-  inset: 2px; /* Controls outline thickness */
-  background: var(--ink); /* Inner fill color */
-  clip-path: inherit;
-}
+.win .cur { position: absolute; right: 12cqw; top: 9cqw; width: 6cqw; height: 8cqw; background: var(--ink); clip-path: polygon(0 0, 0 100%, 30% 75%, 55% 100%, 70% 90%, 45% 68%, 80% 68%); }
 .win .queue { display: flex; gap: 2cqw; padding: 0 4cqw 4cqw; }
 .win .queue em { flex: 1; height: 4.5cqw; border: 1px solid var(--rule); border-radius: 1cqw; }
 .win .queue .done { background: var(--accent); border-color: var(--accent); }
